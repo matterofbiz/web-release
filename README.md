@@ -1,74 +1,101 @@
-# web-release
+# Matter of Biz Web Release
 
-Public website and product microsites for Matter of Biz.
+Public website and static product showcases for [Matter of Biz](https://matterof.biz/), operated by **Business Research & Applications Limited**.
 
-This repository contains a static marketing site showcasing a portfolio of privacy-focused digital products and demos. The main landing page presents EdgeDraft, with supporting product pages for CrochetPulse and spheRate.
+The repository contains the main local-first productivity ecosystem landing page plus standalone microsites for EdgeDraft, spheRate, Folio, and CrochetPulse.
 
-## Overview
+## Ecosystem
 
-- EdgeDraft: private AI meeting assistant for recording, transcribing, and summarizing conversations entirely on-device
-- CrochetPulse: voice-assisted crochet pattern manager and yarn tracking helper
-- spheRate: feedback/rating experience designed with strict local-only behavior
+| Product | Description | Preview |
+| --- | --- | --- |
+| [spheRate](spherate/landing.html) | A local-first 360° feedback and Personal NPS vault across professional, educational, personal, and civic spheres. | [`spherate/`](spherate/) |
+| [EdgeDraft](edgedraft/landing.html) | A private, on-device AI meeting assistant for recording, transcription, summaries, and notes. | [`edgedraft/`](edgedraft/) |
+| [Folio](folio/index.html) | A browser-based, private CV and cover-letter studio with local parsing and AI-assisted tailoring. | [`folio/`](folio/) |
+| [CrochetPulse](crochetpulse/index.html) | A hands-free crochet pattern companion with voice commands, counters, stitch diagrams, and yarn management. | [`crochetpulse/`](crochetpulse/) |
+
+## Homepage workflow
+
+The main [`index.html`](index.html) page presents a continuous privacy-first workflow:
+
+1. **Reflect and align** with spheRate.
+2. **Draft and execute** meetings and ideas with EdgeDraft.
+3. **Tailor and present** career documents with Folio.
+4. **Review and elevate** progress across the ecosystem.
 
 ## Repository structure
 
 ```text
 .
-├── index.html              # Main public landing page
-├── styles.css              # Shared site styles
-├── CNAME                   # Custom domain configuration
-├── assets/                 # Images and media assets
-├── edgedraft/              # EdgeDraft product pages and privacy policy
-├── crochetpulse/           # CrochetPulse microsite
-├── spherate/               # spheRate microsite and feedback app
-└── README.md               # Project overview
+├── index.html                 # Main Matter of Biz ecosystem homepage
+├── styles.css                 # Homepage and shared layout styles
+├── CNAME                      # Custom domain: matterof.biz
+├── robots.txt                 # Search-engine crawling rules
+├── sitemap.xml                # Published-site URL map
+├── assets/                    # Shared images, icons, and media
+├── edgedraft/
+│   ├── landing.html           # EdgeDraft product page
+│   ├── privacy-policy.html    # EdgeDraft privacy policy
+│   └── user-guide.html        # EdgeDraft usage guide
+├── crochetpulse/
+│   ├── index.html             # Built CrochetPulse application
+│   └── assets/                # Bundled JavaScript and CSS
+├── folio/
+│   ├── index.html             # Built Folio application
+│   ├── asset-manifest.json    # Built asset manifest
+│   ├── sw.js                  # Service worker
+│   └── assets/                # Bundled application assets
+├── spherate/
+│   ├── landing.html           # spheRate product and feature page
+│   ├── privacy.html           # spheRate privacy policy
+│   ├── styles.css             # spheRate landing-page styles
+│   └── rater/                 # Feedback/rating experience
+└── README.md                  # Repository overview
 ```
-
-## Site highlights
-
-### EdgeDraft
-
-The main homepage promotes a privacy-first meeting assistant that:
-
-- records audio locally
-- transcribes conversations offline
-- summarizes meeting notes without cloud uploads
-- keeps data encrypted and on-device
-
-### CrochetPulse
-
-A product-focused microsite for a hands-free crochet pattern companion with:
-
-- voice commands
-- stitch and row tracking
-- yarn management tools
-- interactive pattern workflows
-
-### spheRate
-
-A lightweight feedback interface built to avoid sending data anywhere by default, keeping responses in the browser until the user chooses to share them externally.
 
 ## Local preview
 
-Because this is a static website, you can preview it locally without a build step:
+This is a static website; no build step is required for the root site or the microsites.
 
 ```bash
 cd web-release
 python3 -m http.server 8000
 ```
 
-Then open:
+Open the following locally:
 
-- http://localhost:8000/
-- http://localhost:8000/crochetpulse/
-- http://localhost:8000/spherate/
+- `http://localhost:8000/` — Ecosystem homepage
+- `http://localhost:8000/spherate/landing.html` — spheRate
+- `http://localhost:8000/edgedraft/landing.html` — EdgeDraft
+- `http://localhost:8000/folio/` — Folio
+- `http://localhost:8000/crochetpulse/` — CrochetPulse
 
-## Notes
+## Deployment
 
-- The project is primarily HTML and CSS.
-- The site is designed as a public-facing marketing and product showcase.
-- Some subpages are standalone microsites and may include their own embedded assets or scripts.
+The repository uses GitHub Pages with the custom domain configured in [`CNAME`](CNAME):
+
+```text
+matterof.biz
+```
+
+Several directories contain prebuilt static applications. Their JavaScript and stylesheet references are relative to the corresponding microsite, so deploy the repository contents without stripping or renaming these directories.
+
+## Technology
+
+- HTML
+- CSS
+- Vanilla JavaScript
+- Prebuilt JavaScript and WebAssembly applications
+- GitHub Pages
+
+The repository is primarily static and does not include a package manifest or a top-level application build configuration.
+
+## Privacy
+
+The ecosystem emphasizes local-first or on-device processing. Privacy and data-handling details vary by product and are documented in the relevant microsite:
+
+- EdgeDraft: [`edgedraft/privacy-policy.html`](edgedraft/privacy-policy.html)
+- spheRate: [`spherate/privacy.html`](spherate/privacy.html)
 
 ## License
 
-This project does not currently declare a repository license in the source tree.
+No repository-wide license is currently declared. Third-party product or application terms may be presented within each microsite.
