@@ -3,7 +3,7 @@ const APP_SHELL_URLS = ['./', './index.html'];
 // Replaced at build time (vite.config.ts) with a hash of the asset manifest. This makes sw.js
 // byte-different on every deploy, which is what makes the browser install the new worker and
 // run `activate` (where stale hashed assets are pruned).
-const BUILD_ID = '6d7ac6d9e13563c6';
+const BUILD_ID = '2ad03bcfba652983';
 const MANIFEST_URL = './asset-manifest.json';
 
 // Removes cached /assets/* files that the current build no longer ships, so the cache doesn't
@@ -32,6 +32,7 @@ let cacheServedCount = 0;
 
 function isCacheableSameOriginRequest(request) {
   if (!request || request.method !== 'GET') return false;
+  if (request.headers && request.headers.has('range')) return false;
   let url;
   try {
     url = new URL(request.url);
@@ -39,6 +40,7 @@ function isCacheableSameOriginRequest(request) {
     return false;
   }
   if (url.origin !== self.location.origin) return false;
+  if (/\.(mp4|webm|vtt)$/i.test(url.pathname)) return false;
 
   // Skip Vite dev HMR / internal transform endpoints and worker source transforms
   const path = url.pathname;
